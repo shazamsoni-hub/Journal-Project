@@ -1,0 +1,270 @@
+What is Maven?
+
+Apache Maven is a build automation and project management tool mainly used for Java projects.
+
+It helps you:
+
+Compile code
+Run tests
+Package applications (JAR/WAR)
+Manage dependencies
+Deploy builds
+
+📌 Maven uses a central configuration file:
+👉 pom.xml (Project Object Model)
+
+
+⚙️ Core Concepts of Maven
+1. Lifecycle
+
+A lifecycle is a predefined sequence of phases.
+
+Default Lifecycle:
+validate → compile → test → package → verify → install → deploy
+
+👉 Important rule:
+If you run a later phase (like install), Maven automatically runs all previous phases.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🚀 Maven Commands (Detailed Explanation) :
+
+🔍 1. mvn validate
+
+👉 Validates the project structure and configuration
+
+What it does:
+Checks pom.xml syntax
+Verifies dependencies exist
+Ensures required project structure
+
+📌 Command:
+
+mvn validate
+
+📌 When to use:
+
+Debugging configuration issues
+Checking if project setup is correct
+
+⚙️ 2. mvn compile
+
+👉 Compiles source code
+
+What it does:
+Converts .java → .class
+Uses src/main/java
+Output → target/classes
+
+📌 Command:
+
+mvn compile
+
+📌 Important:
+
+Stops if compilation error occurs
+Does NOT run tests
+
+
+🧪 3. mvn test
+
+👉 Runs unit tests
+
+What it does:
+Executes test cases in src/test/java
+Uses frameworks like JUnit or TestNG
+Generates test reports
+
+📌 Command:
+
+mvn test
+
+📌 Important:
+
+If any test fails → build fails ❌
+No packaging happens here
+
+
+📦 4. mvn package
+
+👉 Packages compiled code into distributable format
+
+What it does:
+Creates .jar or .war
+Runs:
+compile
+test
+Output → target/	
+
+📌 Command:
+
+mvn package
+
+📌 Example output:
+
+target/my-app-1.0.jar
+
+if you have test files and any of the test will result fail the build process will be stopped and jar file will not be created.
+
+
+✅ 5. mvn verify
+
+👉 Runs additional checks before installation
+
+What it does:
+Runs integration tests
+Verifies package quality
+Ensures artifact meets standards
+
+📌 Command:
+
+mvn verify
+
+
+📥 6. mvn install
+
+👉 Installs artifact into local repository
+
+What it does:
+Copies JAR/WAR into:
+~/.m2/repository
+Makes it available for other local projects
+
+📌 Command:
+
+mvn install
+
+📌 Flow:
+
+compile → test → package → install
+
+📌 Real use:
+
+Multi-module projects
+Shared libraries
+
+
+🌍 7. mvn deploy
+
+👉 Deploys artifact to remote repository
+
+What it does:
+Uploads build to:
+Nexus
+Artifactory
+Used in CI/CD pipelines
+
+📌 Command:
+
+mvn deploy
+
+📌 Requirement:
+
+Remote repo configuration in pom.xml
+🧹 Clean Lifecycle
+
+
+🧽 8. mvn clean
+
+👉 Deletes previous build output
+
+What it does:
+Removes target/ directory
+
+📌 Command:
+
+mvn clean
+
+📌 Why important:
+
+Prevents stale/old build issues
+
+
+🔄 9. mvn clean install
+
+👉 Most commonly used command 🔥
+
+📌 Command:
+
+mvn clean install
+What it does:
+Deletes old build
+Compiles code
+Runs tests
+Creates package
+Installs locally
+
+👉 Ensures a fresh, complete build
+
+📦 Dependency Management Commands
+
+
+📥 10. mvn dependency:resolve
+
+👉 Downloads all dependencies
+
+📌 Use:
+
+Ensure all required libraries are available
+
+
+📊 11. mvn dependency:tree
+
+👉 Displays dependency hierarchy
+
+📌 Command:
+
+mvn dependency:tree
+
+📌 Output example:
+
+project
+ ├── spring-core
+ ├── jackson-databind
+
+📌 Use:
+
+Detect version conflicts
+Debug dependency issues
+
+
+🧹 12. mvn dependency:purge-local-repository
+
+👉 Clears local dependency cache
+
+📌 Use:
+
+Fix corrupted dependencies
+Force re-download
+🏃 Execution Commands
+
+
+▶️ 13. mvn spring-boot:run
+
+👉 Runs Spring Boot application
+
+📌 Command:
+
+mvn spring-boot:run
+
+📌 Benefit:
+
+No need to build JAR manually
+
+
+🎯 14. mvn exec:java
+
+👉 Runs a Java main class
+
+📌 Use:
+
+Custom execution scenarios
+⚡ Real Execution Flow Example
+
+If you run:
+
+mvn clean install
+
+👉 Internally executes:
+
+clean → validate → compile → test → package → install
